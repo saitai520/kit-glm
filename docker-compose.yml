@@ -1,0 +1,21 @@
+services:
+  kit-glm-refresh:
+    image: kit-glm-refresh
+    build: .
+    # 容器常驻续期模式：取消下行注释即可启用
+    # 注意：镜像为 distroless，容器内没有默认刷新命令（宿主机上的
+    # /usr/local/node/node-v24/bin/claude 不存在），启用 -refresh 必须同时设置
+    # GLM_REFRESH_COMMAND 指向镜像内存在的命令，否则续期会因命令失败无限重试；
+    # -refresh 默认命令仅适用于宿主机直接运行的二进制。
+    # command: ["-refresh"]
+    # 可在 command 中追加 "-quiet-hours" 启用夜间静默窗口（本地 00:00–05:00 跳过续期触发，睡到 05:00 恢复）
+    # environment 需追加：
+    #   - GLM_REFRESH_COMMAND=<镜像内存在的命令>
+    container_name: kit-glm-refresh
+    restart: unless-stopped
+    environment:
+      - ZHIPU_API_KEY=${ZHIPU_API_KEY}
+      - ZHIPU_BASE_URL=${ZHIPU_BASE_URL:-https://open.bigmodel.cn/api/paas/v4/}
+      - TZ=${TZ:-Asia/Shanghai}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
