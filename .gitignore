@@ -1,6 +1,6 @@
-# 构建产物
-kit-glm-refresh
-kit-glm-menubar
+# 构建产物(仅仓库根目录,避免误伤 cmd/ 同名包目录)
+/kit-glm-refresh
+/kit-glm-menubar
 *.exe
 
 # 本地工具状态
