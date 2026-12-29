@@ -1,0 +1,10 @@
+# 构建产物
+kit-glm-refresh
+kit-glm-menubar
+*.exe
+
+# 本地工具状态
+.superpowers/
+
+# macOS
+.DS_Store
